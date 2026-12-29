@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Ash — owner of Sharabir Online in Mohammadpur, Dhaka. I build small AI-assisted tools for my computer shop and help people get their online work done.">
+<link rel="icon" href="data:,">
+<title>Ash — Sharabir Online | Tools &amp; Online Services</title>
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    --bg:#eef4f3; --surface:#ffffff; --surface-2:#e3edeb;
+    --ink:#0b2124; --muted:#4c6266; --line:#cfe0dc;
+    --teal:#0f766e; --teal-deep:#07332f; --teal-ink:#062623;
+    --amber:#f2a51a; --amber-ink:#9a5b00; --amber-soft:#fdf0d5;
+    --hero-ink:#eef7f5; --hero-muted:#a9c8c2;
+    --shadow:0 18px 40px rgba(7,51,47,.10);
+    --radius:18px;
+    --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"Cascadia Mono","Segoe UI Mono",Consolas,monospace;
+  }
+  [data-theme="dark"]{
+    --bg:#061719; --surface:#0c2427; --surface-2:#102e31;
+    --ink:#e8f3f1; --muted:#a3bcb8; --line:#1d3d40;
+    --teal:#2dd4bf; --teal-deep:#052e2a; --teal-ink:#041d1a;
+    --amber:#f5b53f; --amber-ink:#f5c86e; --amber-soft:#2c2410;
+    --shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--amber);color:#1d1300}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+  section{scroll-margin-top:84px}
+
+  /* ---------- Nav ---------- */
+  .nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:18px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.02em;font-size:1.12rem;min-height:40px}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--teal-deep);color:var(--amber);display:grid;place-items:center;font-family:var(--mono);font-size:.95rem;font-weight:700;flex:none}
+  [data-theme="dark"] .brand-mark{background:var(--amber);color:#241600}
+  .brand small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+  .nav-links{display:flex;gap:4px;margin-left:auto}
+  .nav-links a{text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+  .nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .icon-btn{width:40px;height:40px;flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;display:grid;place-items:center;cursor:pointer}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  [data-theme="dark"] .icon-btn .sun{display:block}
+  [data-theme="dark"] .icon-btn .moon{display:none}
+  .nav-cta{flex:none}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:.95rem;
+       padding:11px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;min-height:46px;transition:transform .15s ease,background .15s ease}
+  .btn svg{width:17px;height:17px;flex:none}
+  .btn:active{transform:translateY(1px)}
+  .btn-amber{background:var(--amber);color:#241600}
+  .btn-amber:hover{background:#e0950f}
+  .btn-ghost{background:transparent;color:var(--hero-ink);border-color:rgba(238,247,245,.35)}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+  .btn-teal{background:var(--teal-deep);color:#eef7f5;padding:9px 18px;min-height:42px;font-size:.9rem}
+  [data-theme="dark"] .btn-teal{background:var(--teal);color:#04211d}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--teal-ink);color:var(--hero-ink);position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(rgba(238,247,245,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(238,247,245,.055) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+  .hero-in{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:56px;padding:76px 0 68px;align-items:center}
+  .hello{font-family:var(--mono);font-size:.82rem;letter-spacing:.06em;color:var(--amber);margin:0 0 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hello::before{content:"";width:34px;height:2px;background:var(--amber)}
+  h1{font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 22px;font-weight:800}
+  h1 .name{color:var(--amber)}
+  h1 .thin{display:block;font-weight:300;color:var(--hero-muted);font-size:.62em;letter-spacing:-.02em;margin-top:10px;line-height:1.18}
+  .hero p.lead{font-size:1.08rem;color:var(--hero-muted);max-width:34rem;margin:0 0 30px}
+  .hero p.lead strong{color:var(--hero-ink);font-weight:700}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:0;margin-top:46px;border-top:1px solid rgba(238,247,245,.16);padding-top:22px;flex-wrap:wrap}
+  .stat{padding-right:34px;margin-right:34px;border-right:1px solid rgba(238,247,245,.16)}
+  .stat:last-child{border-right:0;margin-right:0;padding-right:0}
+  .stat b{display:block;font-size:1.7rem;letter-spacing:-.03em;line-height:1.1}
+  .stat span{font-size:.8rem;color:var(--hero-muted)}
+
+  /* counter card */
+  .counter{background:#0a2f2b;border:1px solid rgba(238,247,245,.16);border-radius:20px;padding:24px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+  .counter-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px dashed rgba(238,247,245,.22)}
+  .counter-head b{font-size:1.02rem;letter-spacing:-.01em}
+  .counter-head small{display:block;color:var(--hero-muted);font-size:.76rem;font-weight:500}
+  .status{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.05em;
+          padding:6px 11px;border-radius:999px;background:rgba(45,212,191,.14);color:#5eead4;white-space:nowrap}
+  .status i{width:8px;height:8px;border-radius:50%;background:#2dd4bf;flex:none}
+  .status.closed{background:rgba(242,165,26,.15);color:var(--amber)}
+  .status.closed i{background:var(--amber)}
+  .clock{font-family:var(--mono);font-size:2.15rem;font-weight:700;letter-spacing:-.02em;margin:18px 0 2px;line-height:1}
+  .clock small{font-size:.85rem;color:var(--amber);font-weight:700}
+  .clock-sub{color:var(--hero-muted);font-size:.85rem;margin:0 0 18px}
+  .counter dl{margin:0;display:grid;gap:0}
+  .counter .row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid rgba(238,247,245,.1);font-size:.88rem}
+  .counter dt{color:var(--hero-muted)}
+  .counter dd{margin:0;font-weight:650;text-align:right}
+  .counter dd a{color:var(--amber);text-decoration:none}
+  .counter dd a:hover{text-decoration:underline}
+
+  /* ---------- Sections ---------- */
+  .section{padding:78px 0 10px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem);letter-spacing:-.03em;line-height:1.12;margin:0}
+  .sec-head h2 .bn{color:var(--teal)}
+  .sec-head p{color:var(--muted);margin:8px 0 0;max-width:36rem}
+  .kicker{font-family:var(--mono);font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber-ink);margin:0 0 10px}
+
+  .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:start}
+  .about-grid .big{font-size:1.28rem;line-height:1.55;letter-spacing:-.01em;margin:0 0 18px;font-weight:600}
+  .about-grid p{color:var(--muted);margin:0 0 16px}
+  .about-grid p strong{color:var(--ink)}
+  .day-list{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 22px;box-shadow:var(--shadow)}
+  .day-list h3{font-size:.82rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+  .day-list ul{list-style:none;margin:0 0 12px;padding:0}
+  .day-list li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:.95rem;align-items:baseline}
+  .day-list li:first-child{border-top:0}
+  .day-list .n{font-family:var(--mono);font-size:.78rem;color:var(--amber-ink);font-weight:700;flex:none}
+
+  /* tools */
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filter{font:inherit;font-size:.88rem;font-weight:700;padding:8px 16px;min-height:40px;border-radius:999px;border:1px solid var(--line);
+          background:var(--surface);color:var(--muted);cursor:pointer}
+  .filter[aria-pressed="true"]{background:var(--teal-deep);border-color:var(--teal-deep);color:#eef7f5}
+  [data-theme="dark"] .filter[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#241600}
+  .tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:border-color .15s ease,transform .15s ease}
+  .tool:hover{border-color:var(--teal);transform:translateY(-3px)}
+  .tool[hidden]{display:none}
+  .tool-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .tool-icon{width:48px;height:48px;border-radius:14px;background:var(--surface-2);color:var(--teal);display:grid;place-items:center;flex:none}
+  .tool-icon svg{width:24px;height:24px}
+  .tool.shop .tool-icon{background:var(--amber-soft);color:var(--amber-ink)}
+  .badge{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:999px;white-space:nowrap}
+  .badge.live{background:rgba(15,118,110,.12);color:var(--teal)}
+  [data-theme="dark"] .badge.live{background:rgba(45,212,191,.14)}
+  .badge.shop{background:var(--amber-soft);color:var(--amber-ink)}
+  .tool h3{margin:0 0 7px;font-size:1.1rem;letter-spacing:-.015em;line-height:1.3}
+  .tool p{margin:0 0 18px;color:var(--muted);font-size:.93rem;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+  .tags span{font-family:var(--mono);font-size:.7rem;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+  .tool-link{display:inline-flex;align-items:center;gap:7px;font-weight:750;font-size:.92rem;color:var(--teal);text-decoration:none;min-height:38px;padding:4px 2px;align-self:flex-start}
+  .tool-link svg{width:15px;height:15px;transition:transform .15s ease}
+  .tool-link:hover svg{transform:translate(2px,-2px)}
+  .tool-note{font-size:.86rem;color:var(--muted);display:inline-flex;align-items:center;gap:7px;min-height:38px}
+  .tool-note svg{width:15px;height:15px;flex:none}
+  .tools-foot{color:var(--muted);font-size:.9rem;margin:22px 0 0}
+  .tools-foot a{color:var(--teal);font-weight:700}
+
+  /* services + skills */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 28px;box-shadow:var(--shadow)}
+  .svc{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:620;font-size:.98rem}
+  .svc .n{font-family:var(--mono);font-size:.74rem;color:var(--amber-ink);font-weight:700;flex:none}
+  .skills{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+  .skill{background:var(--teal-deep);color:#eef7f5;border-radius:16px;padding:20px}
+  [data-theme="dark"] .skill{background:var(--surface-2)}
+  .skill svg{width:22px;height:22px;color:var(--amber);margin-bottom:12px}
+  .skill b{display:block;font-size:.96rem;line-height:1.35;letter-spacing:-.01em}
+  .skill span{font-size:.82rem;color:var(--hero-muted);line-height:1.5;display:block;margin-top:5px}
+  [data-theme="dark"] .skill span{color:var(--muted)}
+
+  /* contact */
+  .contact{padding-bottom:84px}
+  .contact-card{background:var(--teal-ink);color:var(--hero-ink);border-radius:26px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;position:relative;overflow:hidden}
+  .contact-card::after{content:"শারাবীর";position:absolute;right:-8px;bottom:-34px;font-size:7.5rem;font-weight:800;color:rgba(238,247,245,.05);line-height:1;pointer-events:none}
+  .contact-card h2{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.03em;line-height:1.12;margin:0 0 14px}
+  .contact-card h2 em{font-style:normal;color:var(--amber)}
+  .contact-card .intro{color:var(--hero-muted);margin:0 0 28px;max-width:26rem}
+  .contact-list{position:relative;z-index:1;display:grid;gap:4px;align-content:start}
+  .c-row{display:flex;align-items:center;gap:16px;padding:13px 14px;border-radius:14px;text-decoration:none;border:1px solid transparent;min-height:58px}
+  a.c-row:hover{background:rgba(238,247,245,.06);border-color:rgba(238,247,245,.14)}
+  .c-row .ic{width:40px;height:40px;flex:none;border-radius:12px;background:rgba(242,165,26,.14);color:var(--amber);display:grid;place-items:center}
+  .c-row .ic svg{width:19px;height:19px}
+  .c-row small{display:block;font-size:.72rem;font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted);line-height:1.3}
+  .c-row b{font-size:.99rem;font-weight:700;overflow-wrap:anywhere;line-height:1.35}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 36px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.88rem;align-items:center}
+  .foot b{color:var(--ink)}
+  .foot a{color:var(--teal);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}
+
+  @media (max-width:960px){
+    .hero-in{grid-template-columns:1fr;gap:44px;padding:58px 0 56px}
+    .tools{grid-template-columns:repeat(2,1fr)}
+    .skills{grid-template-columns:repeat(3,1fr)}
+    .svc-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .contact-card{grid-template-columns:1fr;gap:34px;padding:38px 30px}
+  }
+  @media (max-width:640px){
+    .wrap{width:calc(100% - 32px)}
+    .nav-links a.hide-s{display:none}
+    .nav-links a{padding:8px 9px;font-size:.88rem}
+    .nav-cta{display:none}
+    .brand small{display:none}
+    .section{padding-top:58px}
+    .tools{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr 1fr}
+    .svc-grid{grid-template-columns:1fr;padding:8px 22px}
+    .stat{padding-right:20px;margin-right:20px}
+    .stat b{font-size:1.4rem}
+    .hero-ctas .btn{flex:1}
+    .contact-card{padding:32px 22px;border-radius:20px}
+    .clock{font-size:1.9rem}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.3.9 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3Z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5M3 3l5 5M21 3l-5 5M3 21l5-5M21 21l-5-5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 15l2-2 2 2 2-3"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M3 12h18"/></symbol>
+    <symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3a2 2 0 0 1 4 0v1h5a3 3 0 0 1 3 3v5h-1a2 2 0 1 0 0 4h1v2a3 3 0 0 1-3 3h-5v-1a2 2 0 1 0-4 0v1H6a3 3 0 0 1-3-3v-5h1a2 2 0 1 0 0-4H3V7a3 3 0 0 1 3-3h3Z"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M7 3v18M17 3v18M2 8h5M2 16h5M17 8h5M17 16h5"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12v9h14v-9M9 21v-5h6v5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 22v-8h3l.5-4H14V7.5c0-1.1.3-1.5 1.6-1.5H18V2.2C17.4 2.1 16.2 2 15 2c-2.9 0-5 1.8-5 5v3H7v4h3v8Z"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="brand-mark">A</span><span>Ash<small>Sharabir Online</small></span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a class="hide-s" href="#about">About</a>
+      <a href="#tools">Tools</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode">
+      <svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+    <a class="btn btn-teal nav-cta" href="https://wa.me/8801628303476" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="hello">মোহাম্মদপুর, ঢাকা &nbsp;·&nbsp; Mohammadpur, Dhaka</p>
+        <h1>Hi, I&rsquo;m <span class="name">Ash.</span>
+          <span class="thin">I run a computer shop — and build the tools it runs on.</span>
+        </h1>
+        <p class="lead">At <strong>Sharabir Online</strong> I help people get their online work done, from e-Return to job applications. Along the way I build <strong>small AI-assisted tools</strong> for the counter — photo makers, converters, compressors — so everyday jobs take minutes, not hours.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-amber" href="#tools">View my tools</a>
+          <a class="btn btn-ghost" href="https://wa.me/8801628303476" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp me</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>9</b><span>tools featured here</span></div>
+          <div class="stat"><b>15+</b><span>shop services</span></div>
+          <div class="stat"><b>6 days</b><span>open every week</span></div>
+        </div>
+      </div>
+
+      <aside class="counter" aria-label="Shop hours and local time">
+        <div class="counter-head">
+          <div><b>Sharabir Online</b><small>Allah Karim Mosque Market, Mohammadpur</small></div>
+          <span class="status" id="shopStatus"><i></i><span id="shopStatusText">Checking…</span></span>
+        </div>
+        <div class="clock" id="clock">--:--<small> --</small></div>
+        <p class="clock-sub" id="clockSub">Dhaka time</p>
+        <dl>
+          <div class="row"><dt>Open</dt><dd>Fri – Wed, 10:00 AM – 9:30 PM</dd></div>
+          <div class="row"><dt>Closed</dt><dd>Thursday</dd></div>
+          <div class="row"><dt>Call / WhatsApp</dt><dd><a href="tel:+8801628303476">01628-303476</a></dd></div>
+          <div class="row"><dt>Shop site</dt><dd><a href="https://sharabir.pro.bd/" target="_blank" rel="noopener">sharabir.pro.bd</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">About · আমার সম্পর্কে</p>
+          <h2>A shop counter is a<br>great place to learn software.</h2>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p class="big">I own Sharabir Online, a computer and online service shop in Mohammadpur, Dhaka. Most of my day is spent helping customers with the online work they can&rsquo;t easily do alone.</p>
+          <p>That work repeats itself — resize this photo, convert that file, fill this form, print it properly. So I started building <strong>small, practical tools with AI</strong> for exactly those jobs. Each one solves a real problem I met at the counter, and most of them work offline in a single file, because a busy shop can&rsquo;t wait on a slow connection.</p>
+          <p>Some tools are <strong>live on the web</strong> for anyone to use. Others stay on the shop PC, tuned for the way we work. Either way, the rule is the same: if it doesn&rsquo;t save real time for a real customer, it doesn&rsquo;t get built.</p>
+        </div>
+        <div class="day-list">
+          <h3>What a normal day looks like</h3>
+          <ul>
+            <li><span class="n">01</span>Online government services for customers</li>
+            <li><span class="n">02</span>Photos, printing, scanning &amp; typing</li>
+            <li><span class="n">03</span>Computer repair and Windows setup</li>
+            <li><span class="n">04</span>Building the next little tool with AI</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools -->
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Tools &amp; projects · আমার টুলস</p>
+          <h2>Built at the counter,<br>for the counter.</h2>
+          <p>Four tools are live and free to use. The rest run in the shop every day.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter tools">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">All tools</button>
+          <button class="filter" type="button" data-filter="live" aria-pressed="false">Live</button>
+          <button class="filter" type="button" data-filter="shop" aria-pressed="false">Shop tools</button>
+        </div>
+      </div>
+
+      <div class="tools" id="toolGrid">
+
+        <article class="tool" data-kind="live">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-qr"/></svg></span><span class="badge live">Live</span></div>
+          <h3>QR &amp; Barcode Generator</h3>
+          <p>QR codes, barcodes and printable product labels in one studio — including WhatsApp QR codes and bulk barcodes.</p>
+          <div class="tags"><span>Web tool</span><span>Labels</span><span>Offline-ready</span></div>
+          <a class="tool-link" href="https://abiroritro.github.io/QR-Generator/" target="_blank" rel="noopener">Open tool <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool" data-kind="live">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-type"/></svg></span><span class="badge live">Live</span></div>
+          <h3>Bijoy ↔ Unicode Converter</h3>
+          <p>Bengali font conversion both ways, with Avro-style phonetic typing built in — type in English, get proper বাংলা.</p>
+          <div class="tags"><span>Bengali</span><span>Avro typing</span><span>Web tool</span></div>
+          <a class="tool-link" href="https://abiroritro.github.io/Bijoy-2-Unicode/" target="_blank" rel="noopener">Open tool <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool" data-kind="live">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-shrink"/></svg></span><span class="badge live">Live</span></div>
+          <h3>Image &amp; PDF Size Reducer</h3>
+          <p>Compress images and PDFs to an exact target size — 100 KB, 300 KB, whatever the form demands. Works fully offline.</p>
+          <div class="tags"><span>Target size</span><span>PDF</span><span>Offline</span></div>
+          <a class="tool-link" href="https://size-compressed.netlify.app/" target="_blank" rel="noopener">Open tool <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool" data-kind="live">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-file"/></svg></span><span class="badge live">Live</span></div>
+          <h3>PDF to JPG Converter</h3>
+          <p>Turn PDF pages into clean images — pick pages or ranges, choose the quality, download one file or a ZIP.</p>
+          <div class="tags"><span>PDF</span><span>JPG · PNG</span><span>Batch</span></div>
+          <a class="tool-link" href="https://sharabir-pdf2jpg.netlify.app/" target="_blank" rel="noopener">Open tool <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+
+        <article class="tool shop" data-kind="shop">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-camera"/></svg></span><span class="badge shop">Shop tool</span></div>
+          <h3>Passport Photo Maker</h3>
+          <p>Exact-size passport and NID photos at 300 DPI, with drag-to-position cropping and 4R / A4 print sheets with cut guides.</p>
+          <div class="tags"><span>35×45 mm</span><span>Print sheets</span><span>Offline</span></div>
+          <span class="tool-note"><svg aria-hidden="true"><use href="#i-shop"/></svg>Used daily at Sharabir Online</span>
+        </article>
+
+        <article class="tool shop" data-kind="shop">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-pen"/></svg></span><span class="badge shop">Shop tool</span></div>
+          <h3>GD Maker</h3>
+          <p>Formal Bengali general diary (জিডি) drafts for lost mobiles, documents and more — fill the form, print a clean A4 letter.</p>
+          <div class="tags"><span>Bengali</span><span>12 GD types</span><span>A4 print</span></div>
+          <span class="tool-note"><svg aria-hidden="true"><use href="#i-shop"/></svg>Used daily at Sharabir Online</span>
+        </article>
+
+        <article class="tool shop" data-kind="shop">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-scan"/></svg></span><span class="badge shop">Shop tool</span></div>
+          <h3>ScanOver</h3>
+          <p>Document scan filters and cleanup — whiten the paper, keep the text sharp, straighten the page, export at the right size.</p>
+          <div class="tags"><span>Scan filters</span><span>Documents</span><span>Offline</span></div>
+          <span class="tool-note"><svg aria-hidden="true"><use href="#i-shop"/></svg>Used daily at Sharabir Online</span>
+        </article>
+
+        <article class="tool shop" data-kind="shop">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-puzzle"/></svg></span><span class="badge shop">Shop tool</span></div>
+          <h3>e-Return Autofill</h3>
+          <p>A Chrome extension that helps fill NBR e-Return forms from income entered once — with a tax estimate before anything is submitted.</p>
+          <div class="tags"><span>Chrome extension</span><span>e-Return</span></div>
+          <span class="tool-note"><svg aria-hidden="true"><use href="#i-shop"/></svg>Used daily at Sharabir Online</span>
+        </article>
+
+        <article class="tool shop" data-kind="shop">
+          <div class="tool-top"><span class="tool-icon"><svg aria-hidden="true"><use href="#i-film"/></svg></span><span class="badge shop">Shop tool</span></div>
+          <h3>Sharabir Movies</h3>
+          <p>A movie discovery site with posters, ratings, cast and trailers — a fun build between customer jobs.</p>
+          <div class="tags"><span>Discovery</span><span>Trailers</span><span>Watchlist</span></div>
+          <span class="tool-note"><svg aria-hidden="true"><use href="#i-shop"/></svg>A side project from the shop</span>
+        </article>
+
+      </div>
+      <p class="tools-foot">More experiments live on my GitHub — <a href="https://github.com/abiroritro" target="_blank" rel="noopener">github.com/abiroritro</a></p>
+    </div>
+  </section>
+
+  <!-- Services + Skills -->
+  <section class="section" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Services · সেবাসমূহ</p>
+          <h2>Online work, done properly.</h2>
+          <p>The services customers come to Sharabir Online for, six days a week.</p>
+        </div>
+        <a class="btn btn-teal" href="https://sharabir.pro.bd/" target="_blank" rel="noopener">Visit the shop site <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc"><span class="n">01</span>NID services</div>
+        <div class="svc"><span class="n">02</span>e-Return submission</div>
+        <div class="svc"><span class="n">03</span>Job applications</div>
+        <div class="svc"><span class="n">04</span>Birth registration</div>
+        <div class="svc"><span class="n">05</span>Police clearance</div>
+        <div class="svc"><span class="n">06</span>Apostille</div>
+        <div class="svc"><span class="n">07</span>Land tax</div>
+        <div class="svc"><span class="n">08</span>GD &amp; complaints</div>
+        <div class="svc"><span class="n">09</span>Typing</div>
+        <div class="svc"><span class="n">10</span>Photo printing</div>
+        <div class="svc"><span class="n">11</span>Print &amp; scan</div>
+        <div class="svc"><span class="n">12</span>Computer repair</div>
+      </div>
+
+      <div class="skills" aria-label="Skills">
+        <div class="skill"><svg aria-hidden="true"><use href="#i-code"/></svg><b>HTML · CSS · JavaScript</b><span>Single-file web tools that just open and work</span></div>
+        <div class="skill"><svg aria-hidden="true"><use href="#i-spark"/></svg><b>AI-assisted building</b><span>Turning counter problems into working software</span></div>
+        <div class="skill"><svg aria-hidden="true"><use href="#i-puzzle"/></svg><b>Chrome extensions</b><span>Form helpers for repetitive online work</span></div>
+        <div class="skill"><svg aria-hidden="true"><use href="#i-wrench"/></svg><b>Repair &amp; Windows setup</b><span>Keeping shop and customer PCs running</span></div>
+        <div class="skill"><svg aria-hidden="true"><use href="#i-globe"/></svg><b>Online govt. services</b><span>Forms, applications and submissions, daily</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <p class="kicker" style="color:var(--amber)">Contact · যোগাযোগ</p>
+          <h2>Need a tool, or<br>some online work <em>done?</em></h2>
+          <p class="intro">Message me on WhatsApp, or drop by the shop in Mohammadpur. If it&rsquo;s a job I do every day, there&rsquo;s a good chance I&rsquo;ve already built a tool for it.</p>
+          <a class="btn btn-amber" href="https://wa.me/8801628303476" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+        </div>
+        <div class="contact-list">
+          <a class="c-row" href="tel:+8801628303476"><span class="ic"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Phone / WhatsApp</small><b>01628-303476</b></span></a>
+          <a class="c-row" href="mailto:abir5959@gmail.com"><span class="ic"><svg aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>abir5959@gmail.com</b></span></a>
+          <a class="c-row" href="https://facebook.com/Sharabir.Online" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true"><use href="#i-fb"/></svg></span><span><small>Facebook</small><b>facebook.com/Sharabir.Online</b></span></a>
+          <a class="c-row" href="https://github.com/abiroritro" target="_blank" rel="noopener"><span class="ic"><svg aria-hidden="true"><use href="#i-gh"/></svg></span><span><small>GitHub</small><b>github.com/abiroritro</b></span></a>
+          <div class="c-row"><span class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Shop</small><b>Allah Karim Mosque Market, Mohammadpur, Dhaka</b></span></div>
+          <div class="c-row"><span class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></span><span><small>Hours</small><b>Fri – Wed, 10:00 AM – 9:30 PM · Thursday closed</b></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span><b>Ash</b> · Sharabir Online, Mohammadpur, Dhaka — ধন্যবাদ!</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Theme: follow the system first, then the toggle (this visit only) */
+  var root = document.documentElement;
+  if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    root.setAttribute("data-theme", "dark");
+  }
+  document.getElementById("themeBtn").addEventListener("click", function(){
+    if (root.getAttribute("data-theme") === "dark") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", "dark");
+  });
+
+  /* Tool filter */
+  var buttons = document.querySelectorAll(".filter");
+  var cards = document.querySelectorAll("#toolGrid .tool");
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      buttons.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      var f = btn.getAttribute("data-filter");
+      cards.forEach(function(card){
+        card.hidden = !(f === "all" || card.getAttribute("data-kind") === f);
+      });
+    });
+  });
+
+  /* Dhaka clock + open/closed (Fri-Wed 10:00-21:30, Thursday closed) */
+  var clockEl = document.getElementById("clock");
+  var subEl = document.getElementById("clockSub");
+  var statusEl = document.getElementById("shopStatus");
+  var statusText = document.getElementById("shopStatusText");
+  var days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+  function dhakaNow(){
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Dhaka", weekday: "short", year: "numeric", month: "numeric",
+        day: "numeric", hour: "numeric", minute: "numeric", second: "numeric", hour12: false
+      }).formatToParts(new Date());
+      var m = {};
+      parts.forEach(function(p){ m[p.type] = p.value; });
+      var wd = {Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6}[m.weekday];
+      return { day: wd, date: +m.day, month: +m.month - 1, year: +m.year,
+               hour: (+m.hour) % 24, minute: +m.minute, second: +m.second };
+    } catch (e) {
+      var d = new Date();
+      return { day: d.getDay(), date: d.getDate(), month: d.getMonth(), year: d.getFullYear(),
+               hour: d.getHours(), minute: d.getMinutes(), second: d.getSeconds() };
+    }
+  }
+
+  function tick(){
+    var n = dhakaNow();
+    var h12 = n.hour % 12; if (h12 === 0) h12 = 12;
+    var ampm = n.hour < 12 ? "AM" : "PM";
+    var mm = String(n.minute).padStart(2, "0");
+    var ss = String(n.second).padStart(2, "0");
+    clockEl.innerHTML = h12 + ":" + mm + "<small>:" + ss + " " + ampm + "</small>";
+    subEl.textContent = days[n.day] + ", " + n.date + " " + months[n.month] + " " + n.year + " · Dhaka time";
+
+    var mins = n.hour * 60 + n.minute;
+    var open = n.day !== 4 && mins >= 600 && mins < 1290; /* not Thu, 10:00-21:30 */
+    statusEl.classList.toggle("closed", !open);
+    statusText.textContent = open ? "OPEN NOW" : (n.day === 4 ? "CLOSED · THURSDAY" : "CLOSED NOW");
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
